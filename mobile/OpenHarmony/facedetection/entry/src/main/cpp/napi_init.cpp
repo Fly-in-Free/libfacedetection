@@ -8,7 +8,7 @@
 #define TAG "libfacedetection"
 
 // define the buffer size. Do not change the size!
-#define DETECT_BUFFER_SIZE 0x20000
+#define DETECT_BUFFER_SIZE 0x9000
 
 template <typename ParamsType, typename ResultType> struct async_work_ctx {
     napi_deferred deferred = nullptr;
@@ -100,7 +100,8 @@ static napi_value NAPI_Global_detectFaces(napi_env env, napi_callback_info info)
         OH_LOG_Print(LOG_APP, LOG_INFO, 0x6000, TAG, "NAPI_Global_detectFaces numOfFaces: %{public}d", numOfFaces);
 
         for (int i = 0; i < (pResults ? *pResults : 0); i++) {
-            short *p = ((short *)(pResults + 1)) + 142 * i;
+            // match example rather than invalid value in android demo (142)
+            short *p = ((short *)(pResults + 1)) + 16 * i;
             int confidence = p[0];
             int x = p[1];
             int y = p[2];
